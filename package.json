@@ -1,0 +1,16 @@
+{
+  "name": "sentinel-triage",
+  "version": "1.0.0",
+  "description": "Dependency & Security Triage AI Agent instrumented with @sentry/node AI Agent Tracing and local HuggingFace ONNX inference.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test tests/triage.test.mjs",
+    "triage:baseline": "node src/cli.mjs --mode baseline --input sample-package.json",
+    "triage:optimized": "node src/cli.mjs --mode optimized --input sample-package.json"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "^3.4.0",
+    "@sentry/node": "11.29.0"
+  }
+}

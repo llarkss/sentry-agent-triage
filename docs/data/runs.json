@@ -1,0 +1,431 @@
+{
+  "baseline": {
+    "mode": "baseline",
+    "conversationId": "triage-baseline-d610a4a1",
+    "modelId": "Xenova/distilgpt2",
+    "timestamp": "2026-12-25T23:06:14.198Z",
+    "durationMs": 10943,
+    "packagesChecked": 5,
+    "toolCalls": 9,
+    "cacheHits": 0,
+    "errorCount": 1,
+    "tokens": {
+      "input": 94074,
+      "output": 96,
+      "total": 94170
+    },
+    "findings": [
+      {
+        "package": "lodash",
+        "version": "4.17.20",
+        "latestVersion": "4.18.1",
+        "vulnCount": 4,
+        "summary": "/vuln/SNYK-JAVA-ORGWEBJARSNPM-10748",
+        "status": "triaged"
+      },
+      {
+        "package": "axios",
+        "version": "0.21.1",
+        "latestVersion": "1.23.0",
+        "vulnCount": 25,
+        "summary": "\":\"0.36.0\"}]}],\"database_specific\":{\"source\":\"https://github.com/advisory-",
+        "status": "triaged"
+      },
+      {
+        "package": "express",
+        "version": "4.17.1",
+        "latestVersion": "5.3.0",
+        "vulnCount": 2,
+        "summary": "N/AC:N/AC:N/AC:N/AC:N/AC:N/AC:",
+        "status": "triaged"
+      },
+      {
+        "package": "lodash",
+        "version": "4.17.20",
+        "latestVersion": "4.18.1",
+        "vulnCount": 4,
+        "summary": "/vuln/SNYK-JAVA-ORGWEBJARSNPM-10748",
+        "status": "triaged"
+      }
+    ],
+    "errors": [
+      {
+        "package": "left-pad",
+        "version": "",
+        "error": "Missing or malformed version for package \"left-pad\""
+      }
+    ],
+    "spans": [
+      {
+        "op": "gen_ai.execute_tool",
+        "name": "execute_tool query_osv",
+        "startMs": 3,
+        "durationMs": 467,
+        "status": "ok",
+        "attributes": {
+          "gen_ai.tool.name": "query_osv",
+          "gen_ai.tool.call.arguments": {
+            "pkg": "lodash",
+            "version": "4.17.20"
+          },
+          "outputBytes": 22446
+        }
+      },
+      {
+        "op": "gen_ai.execute_tool",
+        "name": "execute_tool fetch_npm_meta",
+        "startMs": 470,
+        "durationMs": 40,
+        "status": "ok",
+        "attributes": {
+          "gen_ai.tool.name": "fetch_npm_meta",
+          "gen_ai.tool.call.arguments": {
+            "pkg": "lodash"
+          },
+          "outputBytes": 58
+        }
+      },
+      {
+        "op": "gen_ai.chat",
+        "name": "chat Xenova/distilgpt2 (lodash@4.17.20)",
+        "startMs": 511,
+        "durationMs": 3668,
+        "status": "ok",
+        "attributes": {
+          "gen_ai.request.model": "Xenova/distilgpt2",
+          "gen_ai.usage.input_tokens": 9119,
+          "gen_ai.usage.output_tokens": 24,
+          "gen_ai.usage.total_tokens": 9143
+        }
+      },
+      {
+        "op": "gen_ai.execute_tool",
+        "name": "execute_tool query_osv",
+        "startMs": 4180,
+        "durationMs": 580,
+        "status": "ok",
+        "attributes": {
+          "gen_ai.tool.name": "query_osv",
+          "gen_ai.tool.call.arguments": {
+            "pkg": "axios",
+            "version": "0.21.1"
+          },
+          "outputBytes": 207169
+        }
+      },
+      {
+        "op": "gen_ai.execute_tool",
+        "name": "execute_tool fetch_npm_meta",
+        "startMs": 4760,
+        "durationMs": 71,
+        "status": "ok",
+        "attributes": {
+          "gen_ai.tool.name": "fetch_npm_meta",
+          "gen_ai.tool.call.arguments": {
+            "pkg": "axios"
+          },
+          "outputBytes": 57
+        }
+      },
+      {
+        "op": "gen_ai.chat",
+        "name": "chat Xenova/distilgpt2 (axios@0.21.1)",
+        "startMs": 4833,
+        "durationMs": 2394,
+        "status": "ok",
+        "attributes": {
+          "gen_ai.request.model": "Xenova/distilgpt2",
+          "gen_ai.usage.input_tokens": 73766,
+          "gen_ai.usage.output_tokens": 24,
+          "gen_ai.usage.total_tokens": 73790
+        }
+      },
+      {
+        "op": "gen_ai.execute_tool",
+        "name": "execute_tool query_osv",
+        "startMs": 7229,
+        "durationMs": 305,
+        "status": "ok",
+        "attributes": {
+          "gen_ai.tool.name": "query_osv",
+          "gen_ai.tool.call.arguments": {
+            "pkg": "express",
+            "version": "4.17.1"
+          },
+          "outputBytes": 5679
+        }
+      },
+      {
+        "op": "gen_ai.execute_tool",
+        "name": "execute_tool fetch_npm_meta",
+        "startMs": 7535,
+        "durationMs": 37,
+        "status": "ok",
+        "attributes": {
+          "gen_ai.tool.name": "fetch_npm_meta",
+          "gen_ai.tool.call.arguments": {
+            "pkg": "express"
+          },
+          "outputBytes": 58
+        }
+      },
+      {
+        "op": "gen_ai.chat",
+        "name": "chat Xenova/distilgpt2 (express@4.17.1)",
+        "startMs": 7572,
+        "durationMs": 1510,
+        "status": "ok",
+        "attributes": {
+          "gen_ai.request.model": "Xenova/distilgpt2",
+          "gen_ai.usage.input_tokens": 2071,
+          "gen_ai.usage.output_tokens": 24,
+          "gen_ai.usage.total_tokens": 2095
+        }
+      },
+      {
+        "op": "gen_ai.execute_tool",
+        "name": "execute_tool query_osv",
+        "startMs": 9083,
+        "durationMs": 279,
+        "status": "ok",
+        "attributes": {
+          "gen_ai.tool.name": "query_osv",
+          "gen_ai.tool.call.arguments": {
+            "pkg": "lodash",
+            "version": "4.17.20"
+          },
+          "outputBytes": 22446
+        }
+      },
+      {
+        "op": "gen_ai.execute_tool",
+        "name": "execute_tool fetch_npm_meta",
+        "startMs": 9362,
+        "durationMs": 27,
+        "status": "ok",
+        "attributes": {
+          "gen_ai.tool.name": "fetch_npm_meta",
+          "gen_ai.tool.call.arguments": {
+            "pkg": "lodash"
+          },
+          "outputBytes": 58
+        }
+      },
+      {
+        "op": "gen_ai.chat",
+        "name": "chat Xenova/distilgpt2 (lodash@4.17.20)",
+        "startMs": 9389,
+        "durationMs": 1541,
+        "status": "ok",
+        "attributes": {
+          "gen_ai.request.model": "Xenova/distilgpt2",
+          "gen_ai.usage.input_tokens": 9118,
+          "gen_ai.usage.output_tokens": 24,
+          "gen_ai.usage.total_tokens": 9142
+        }
+      },
+      {
+        "op": "gen_ai.execute_tool",
+        "name": "execute_tool query_osv",
+        "startMs": 10931,
+        "durationMs": 11,
+        "status": "error",
+        "attributes": {
+          "gen_ai.tool.name": "query_osv",
+          "gen_ai.tool.call.arguments": {
+            "pkg": "left-pad",
+            "version": ""
+          },
+          "error": "Missing or malformed version for package \"left-pad\""
+        }
+      }
+    ]
+  },
+  "updatedAt": "2026-12-25T23:06:19.514Z",
+  "optimized": {
+    "mode": "optimized",
+    "conversationId": "triage-optimized-6fd48824",
+    "modelId": "Xenova/distilgpt2",
+    "timestamp": "2026-12-25T23:06:19.511Z",
+    "durationMs": 3784,
+    "packagesChecked": 5,
+    "toolCalls": 6,
+    "cacheHits": 1,
+    "errorCount": 0,
+    "tokens": {
+      "input": 476,
+      "output": 3,
+      "total": 479
+    },
+    "findings": [
+      {
+        "package": "lodash",
+        "version": "4.17.20",
+        "latestVersion": "4.18.1",
+        "vulnCount": 4,
+        "summary": "Triage recorded.",
+        "status": "triaged"
+      },
+      {
+        "package": "axios",
+        "version": "0.21.1",
+        "latestVersion": "1.23.0",
+        "vulnCount": 25,
+        "summary": "Triage recorded.",
+        "status": "triaged"
+      },
+      {
+        "package": "express",
+        "version": "4.17.1",
+        "latestVersion": "5.3.0",
+        "vulnCount": 2,
+        "summary": "Triage recorded.",
+        "status": "triaged"
+      },
+      {
+        "package": "lodash",
+        "version": "4.17.20",
+        "latestVersion": "4.18.1",
+        "vulnCount": 4,
+        "summary": "Triage recorded.",
+        "status": "triaged",
+        "cached": true
+      },
+      {
+        "package": "left-pad",
+        "version": "missing",
+        "status": "skipped_invalid_version",
+        "vulnCount": 0
+      }
+    ],
+    "errors": [],
+    "spans": [
+      {
+        "op": "gen_ai.execute_tool",
+        "name": "execute_tool query_osv",
+        "startMs": 2,
+        "durationMs": 419,
+        "status": "ok",
+        "attributes": {
+          "gen_ai.tool.name": "query_osv",
+          "gen_ai.tool.call.arguments": {
+            "pkg": "lodash",
+            "version": "4.17.20"
+          },
+          "outputBytes": 22446
+        }
+      },
+      {
+        "op": "gen_ai.execute_tool",
+        "name": "execute_tool fetch_npm_meta",
+        "startMs": 422,
+        "durationMs": 48,
+        "status": "ok",
+        "attributes": {
+          "gen_ai.tool.name": "fetch_npm_meta",
+          "gen_ai.tool.call.arguments": {
+            "pkg": "lodash"
+          },
+          "outputBytes": 58
+        }
+      },
+      {
+        "op": "gen_ai.chat",
+        "name": "chat Xenova/distilgpt2 (lodash@4.17.20)",
+        "startMs": 471,
+        "durationMs": 1695,
+        "status": "ok",
+        "attributes": {
+          "gen_ai.request.model": "Xenova/distilgpt2",
+          "gen_ai.usage.input_tokens": 170,
+          "gen_ai.usage.output_tokens": 1,
+          "gen_ai.usage.total_tokens": 171
+        }
+      },
+      {
+        "op": "gen_ai.execute_tool",
+        "name": "execute_tool query_osv",
+        "startMs": 2166,
+        "durationMs": 465,
+        "status": "ok",
+        "attributes": {
+          "gen_ai.tool.name": "query_osv",
+          "gen_ai.tool.call.arguments": {
+            "pkg": "axios",
+            "version": "0.21.1"
+          },
+          "outputBytes": 207169
+        }
+      },
+      {
+        "op": "gen_ai.execute_tool",
+        "name": "execute_tool fetch_npm_meta",
+        "startMs": 2631,
+        "durationMs": 31,
+        "status": "ok",
+        "attributes": {
+          "gen_ai.tool.name": "fetch_npm_meta",
+          "gen_ai.tool.call.arguments": {
+            "pkg": "axios"
+          },
+          "outputBytes": 57
+        }
+      },
+      {
+        "op": "gen_ai.chat",
+        "name": "chat Xenova/distilgpt2 (axios@0.21.1)",
+        "startMs": 2663,
+        "durationMs": 489,
+        "status": "ok",
+        "attributes": {
+          "gen_ai.request.model": "Xenova/distilgpt2",
+          "gen_ai.usage.input_tokens": 203,
+          "gen_ai.usage.output_tokens": 1,
+          "gen_ai.usage.total_tokens": 204
+        }
+      },
+      {
+        "op": "gen_ai.execute_tool",
+        "name": "execute_tool query_osv",
+        "startMs": 3153,
+        "durationMs": 244,
+        "status": "ok",
+        "attributes": {
+          "gen_ai.tool.name": "query_osv",
+          "gen_ai.tool.call.arguments": {
+            "pkg": "express",
+            "version": "4.17.1"
+          },
+          "outputBytes": 5679
+        }
+      },
+      {
+        "op": "gen_ai.execute_tool",
+        "name": "execute_tool fetch_npm_meta",
+        "startMs": 3398,
+        "durationMs": 23,
+        "status": "ok",
+        "attributes": {
+          "gen_ai.tool.name": "fetch_npm_meta",
+          "gen_ai.tool.call.arguments": {
+            "pkg": "express"
+          },
+          "outputBytes": 58
+        }
+      },
+      {
+        "op": "gen_ai.chat",
+        "name": "chat Xenova/distilgpt2 (express@4.17.1)",
+        "startMs": 3421,
+        "durationMs": 362,
+        "status": "ok",
+        "attributes": {
+          "gen_ai.request.model": "Xenova/distilgpt2",
+          "gen_ai.usage.input_tokens": 103,
+          "gen_ai.usage.output_tokens": 1,
+          "gen_ai.usage.total_tokens": 104
+        }
+      }
+    ]
+  }
+}

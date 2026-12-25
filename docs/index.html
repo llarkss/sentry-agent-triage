@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SentinelTriage — AI Agent Trace & Optimization Demo</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --card: #111827;
+      --border: #1f2937;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --accent: #a855f7;
+      --ok: #34d399;
+      --err: #f87171;
+      --tool: #38bdf8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 28px 16px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    }
+    .wrap { max-width: 1040px; margin: 0 auto; display: grid; gap: 20px; }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+    h1 { margin: 0; font-size: 24px; }
+    .sub { color: var(--muted); font-size: 14px; margin-top: 4px; }
+    .tabs { display: flex; gap: 8px; }
+    .tab {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .metric-label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .metric-val { font-size: 26px; font-weight: 700; margin-top: 6px; }
+    .waterfall { display: grid; gap: 8px; margin-top: 12px; }
+    .span-row {
+      display: grid;
+      grid-template-columns: 240px 1fr 70px;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+    }
+    .bar-track { background: #070a12; height: 18px; border-radius: 6px; position: relative; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 6px; min-width: 4px; }
+    .op-tool { background: var(--tool); }
+    .op-chat { background: var(--accent); }
+    .op-err { background: var(--err); }
+    pre {
+      background: #070a12;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      overflow-x: auto;
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+    @media (max-width: 640px) {
+      .span-row { grid-template-columns: 1fr; gap: 4px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>SentinelTriage — Sentry AI Agent Tracing</h1>
+        <div class="sub">Instrumented with @sentry/node 11.29.0 + local ONNX inference (@huggingface/transformers)</div>
+      </div>
+      <div class="tabs">
+        <button class="tab active" data-mode="baseline">Baseline</button>
+        <button class="tab" data-mode="optimized">Optimized</button>
+      </div>
+    </header>
+
+    <div class="grid" id="metrics-grid"></div>
+
+    <div class="card">
+      <h2 style="margin:0;font-size:17px;">Trace Waterfall</h2>
+      <div id="waterfall" class="waterfall"></div>
+    </div>
+
+    <div class="card">
+      <h2 style="margin:0 0 8px 0;font-size:17px;">Local Reproduction</h2>
+      <pre>npm install
+cp .env.example .env
+npm test
+npm run triage:baseline
+npm run triage:optimized</pre>
+    </div>
+  </div>
+
+  <script>
+    let runsData = {};
+    let currentMode = "baseline";
+
+    function render() {
+      const run = runsData[currentMode];
+      const grid = document.getElementById("metrics-grid");
+      const wf = document.getElementById("waterfall");
+      if (!run) {
+        grid.innerHTML = '<div class="card">No run data found in docs/data/runs.json</div>';
+        wf.innerHTML = "";
+        return;
+      }
+
+      const cards = [
+        ["Total Tokens", run.tokens?.total ?? 0],
+        ["Latency (ms)", run.durationMs ?? 0],
+        ["Tool Calls", run.toolCalls ?? 0],
+        ["Cache Hits", run.cacheHits ?? 0],
+        ["Errors", run.errorCount ?? 0],
+      ];
+      grid.innerHTML = cards
+        .map(([k, v]) => `<div class="card"><div class="metric-label">${k}</div><div class="metric-val">${v}</div></div>`)
+        .join("");
+
+      const totalMs = Math.max(1, run.durationMs || 1);
+      wf.innerHTML = (run.spans || [])
+        .map((s) => {
+          const left = Math.min(95, (s.startMs / totalMs) * 100);
+          const width = Math.max(2, Math.min(100 - left, (s.durationMs / totalMs) * 100));
+          const cls = s.status === "error" ? "op-err" : s.op === "gen_ai.chat" ? "op-chat" : "op-tool";
+          return `<div class="span-row">
+            <div>${s.name}</div>
+            <div class="bar-track"><div class="bar-fill ${cls}" style="margin-left:${left}%;width:${width}%"></div></div>
+            <div style="text-align:right;color:var(--muted)">${s.durationMs}ms</div>
+          </div>`;
+        })
+        .join("");
+    }
+
+    document.querySelectorAll(".tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentMode = btn.dataset.mode;
+        render();
+      });
+    });
+
+    fetch("data/runs.json")
+      .then((r) => r.json())
+      .then((data) => {
+        runsData = data;
+        render();
+      })
+      .catch(() => render());
+  </script>
+</body>
+</html>
